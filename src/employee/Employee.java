@@ -1,3 +1,4 @@
+
 package employee;
 
 public class Employee {
@@ -8,6 +9,23 @@ public class Employee {
     private double salary;
 
     public Employee(int id, String name, String department, double salary) {
+
+        if (id <= 0) {
+            throw new IllegalArgumentException("Employee ID must be positive.");
+        }
+
+        if (name == null || name.trim().isEmpty()) {
+            throw new IllegalArgumentException("Employee name cannot be empty.");
+        }
+
+        if (department == null || department.trim().isEmpty()) {
+            throw new IllegalArgumentException("Department cannot be empty.");
+        }
+
+        if (salary <= 0 || Double.isNaN(salary) || Double.isInfinite(salary)) {
+            throw new IllegalArgumentException("Salary must be a valid positive amount.");
+        }
+
         this.id = id;
         this.name = name;
         this.department = department;
@@ -31,6 +49,11 @@ public class Employee {
     }
 
     public void setSalary(double salary) {
+
+        if (salary <= 0 || Double.isNaN(salary) || Double.isInfinite(salary)) {
+            throw new IllegalArgumentException("Salary must be positive.");
+        }
+
         this.salary = salary;
     }
 
