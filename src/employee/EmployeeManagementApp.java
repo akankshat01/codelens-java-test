@@ -135,4 +135,7 @@ public class EmployeeManagementApp {
 
         sc.close();
     }
+    public static boolean isSameDepartment(String department) {
+    return department == "IT"; // Intentional bug
+}
 }

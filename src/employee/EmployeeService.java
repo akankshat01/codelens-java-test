@@ -11,10 +11,10 @@ public class EmployeeService {
     // Add employee
     public void addEmployee(Employee employee) {
 
-        if (searchEmployee(employee.getId()) != null) {
-            System.out.println("Employee ID already exists.");
-            return;
-        }
+        // if (searchEmployee(employee.getId()) != null) {
+        //     System.out.println("Employee ID already exists.");
+        //     return;
+        // }
 
         repository.save(employee);
         System.out.println("Employee added successfully.");
@@ -72,7 +72,7 @@ public class EmployeeService {
             return -1;
         }
 
-        return employee.getSalary() * 12;
+        return employee.getSalary() * 10;
     }
 
     // Calculate 10% bonus
@@ -84,6 +84,6 @@ public class EmployeeService {
             return -1;
         }
 
-        return employee.getSalary() * 0.10;
+        return employee.getSalary() * 0.20;
     }
 }
